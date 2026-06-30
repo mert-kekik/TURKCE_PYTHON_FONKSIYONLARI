@@ -1,0 +1,52 @@
+def yuzde(parca,tum):
+	# 'tum' büyüklüğü içindeki 'parca' büyüklüğünün yüzdesel oranını hesaplar
+	# Örnek: yuzde(25, 200) -> 200'ün 25'i yüzde kaçtır? sonucu döner
+	yuzdesel_oran=(parca/tum)*100
+	return yuzdesel_oran
+
+def yuzdesel_degisim(eski_deger,yeni_deger):
+	# Bir değerin eski halinden yeni haline geçerken yüzde kaç değiştiğini hesaplar
+	# Örnek: yuzdesel_degisim(80, 100) -> 80'den 100'e geçişteki yüzdesel değişimi döner
+	yuzdesel_degisim=((yeni_deger-eski_deger)/yeni_deger)*100
+	return yuzdesel_degisim
+
+def faktoriyel(sayi):
+	# Verilen pozitif bir tam sayının faktöriyelini (1*2*3*...*sayi) hesaplar
+	# Örnek: faktoriyel(5) -> 5! = 120 sonucunu döner
+	sayici=1
+	f_sonuc=1
+	while sayici<=sayi:
+		f_sonuc=f_sonuc*sayici
+		sayici=sayici+1
+	return f_sonuc
+	
+def ortalama(*sayilar):
+	# Verilen sayıların aritmetik ortalamasını hesaplar
+	# Hem ortalama(1,2,3) gibi ayrı ayrı sayılar hem de ortalama([1,2,3]) gibi
+	# tek bir liste şeklinde gönderilen sayılarla kullanılabilir
+	toplam=0
+	eleman_sayisi=0
+	if not sayilar:
+		# Hiç sayı gönderilmediyse 0 döndürülür
+		return 0
+	if isinstance(sayilar[0],list):
+		# Eğer ilk argüman bir liste ise, o liste sayı kümesi olarak kabul edilir
+		sayilar=sayilar[0]
+		toplam=sum(sayilar)
+		eleman_sayisi=len(sayilar)
+		sonuc=toplam/eleman_sayisi
+	else:
+		# Sayılar ayrı ayrı argüman olarak gönderildiyse tek tek toplanır
+		for sayi in sayilar :
+			toplam=toplam+sayi
+			eleman_sayisi=eleman_sayisi+1
+		sonuc=toplam/eleman_sayisi
+	return sonuc
+		
+	
+			
+			
+			
+
+
+
