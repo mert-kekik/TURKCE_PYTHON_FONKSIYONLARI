@@ -69,3 +69,59 @@ def aralik_toplam(baslangic,bitis,aralık):
 					toplam=toplam+baslangic
 					baslangic=baslangic+aralık
 				return toplam
+				
+#içine girilen sayıların ebobunu alır
+def EBOB(*sayilar):
+				def ikiliEbob(a,b):
+					while b!=0:
+						a, b = b, a%b
+					return a
+				sonuc=sayilar[0]
+				for sayi in sayilar[1:]:
+					sonuc=ikiliEbob(sonuc,sayi)
+				return sonuc
+				
+				
+#içine girilen sayıların ekokunu alır				
+def EKOK(*sayilar):
+				def ikiliEbob(a,b):
+					while b!=0:
+						a, b = b, a%b
+					return a
+				sonuc=sayilar[0]
+				for sayi in sayilar[1:]:
+					sonuc= sonuc*sayi//ikiliEbob(sonuc,sayi)
+				return sonuc
+				
+				
+#a'nın b'inci kuvvetini alır				
+def Us_al(a,b):
+	c=a**b
+	return c
+
+#a'nın b'inci dereceden kökünü alır
+def Kok_al(a,b):
+	c=a**(1/b)
+	return c
+	
+	
+#mutlak değer hesaplar
+def mutlak_deger(a):
+	b=a**2
+	sonuc=b**(1/2)
+	return sonuc
+	
+	
+#pozitif bir tam sayının basamak değerlerini toplar
+def basamak_toplami(a):
+	c=int(mutlak_deger(a))
+	uzunluk=len(str(a))
+	us=uzunluk-1
+	sonuc=0
+	while us>=0:
+		b=a//(10**us)
+		sonuc=sonuc+b
+		a=a-(b*(10**us))
+		us= us-1
+	return sonuc
+	
