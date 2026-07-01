@@ -1,3 +1,4 @@
+import math
 def yuzde(parca,tum):
 	# 'tum' büyüklüğü içindeki 'parca' büyüklüğünün yüzdesel oranını hesaplar
 	# Örnek: yuzde(25, 200) -> 200'ün 25'i yüzde kaçtır? sonucu döner
@@ -42,11 +43,29 @@ def ortalama(*sayilar):
 			eleman_sayisi=eleman_sayisi+1
 		sonuc=toplam/eleman_sayisi
 	return sonuc
+
+#içine girilen ifadeyi yazdırır	
+def yazdir(deger):
+	print(deger)
+
+#içine girilen sayının asal olup olmadığını kontrol eder
+def asal_mi(sayi):
+		if sayi<2:
+			return False
+		kontrol=2
+		koksayi=int(math.sqrt(sayi))
+		sinir=koksayi+1
+		while kontrol<sinir:
+			if sayi%kontrol==0:
+				return False
+			else:
+				kontrol=kontrol+1
+		return True
 		
-	
-			
-			
-			
-
-
-
+#bir sayıdan diğerine kadar belirlediğiniz ardışık artışla tüm sayıları toplar
+def aralik_toplam(baslangic,bitis,aralık):
+				toplam=0
+				while baslangic<=bitis:
+					toplam=toplam+baslangic
+					baslangic=baslangic+aralık
+				return toplam
